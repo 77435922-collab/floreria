@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Producto - Sakura</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+    /* Estilo del Banner (Header) */
+    header {
+        background: linear-gradient(90deg, #ff8a9e 0%, #ffafbd 100%); /* Degradado rosado */
+        padding: 20px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        font-family: sans-serif;
+    }
+
+    header .logo {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+        line-height: 1;
+    }
+
+    header .tagline {
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+
+    .login-btn {
+        background-color: white;
+        color: #ff8a9e;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 25px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .login-btn:hover {
+        background-color: #f0f0f0;
+        transform: scale(1.05);
+    }
+
+    /* Estilos del Contenido */
+    .detalle-container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+    .detalle-imagen {
+        flex: 1;
+        min-width: 300px;
+    }
+    .detalle-imagen img {
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+    }
+    .detalle-info {
+        flex: 1;
+        min-width: 300px;
+    }
+    .detalle-info h1 {
+        color: #ff4d6d;
+        margin-bottom: 15px;
+    }
+    .precio-grande {
+        font-size: 2.5rem;
+        color: #ff4d6d;
+        font-weight: bold;
+        margin: 20px 0;
+    }
+    .descripcion {
+        line-height: 1.7;
+        color: #555;
+        margin-bottom: 30px;
+    }
+    .btn-comprar {
+        background: linear-gradient(90deg, #ff4d6d, #ff8a9e);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        border-radius: 30px;
+        cursor: pointer;
+    }
+    .btn-volver {
+        background: #ddd;
+        color: #333;
+        padding: 12px 25px;
+        border-radius: 30px;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <div class="logo">Sakura</div>
+            <div class="tagline">Elegancia y frescura en cada detalle</div>
+        </div>
+        <button class="login-btn" onclick="window.location.href='index.html'">Volver al inicio</button>
+    </header>
+
+    <div class="detalle-container" id="detalle-container">
+        <!-- El contenido se carga con JavaScript -->
+    </div>
+
+    <script>
+        // 1. Obtener el ID del producto desde la URL
+const urlParams = new URLSearchParams(window.location.search);
+const productoId = parseInt(urlParams.get('id'));
+
+// 2. Datos de los productos
+const productos = [
+    { id: 1, nombre: "Rosas Premium", precio: 60, img: "https://picsum.photos/id/1015/800/600", descripcion: "Ramo de 12 rosas rojas premium." },
+    { id: 2, nombre: "Orquídeas", precio: 70, img: "https://picsum.photos/id/201/800/600", descripcion: "Hermosas orquídeas blancas en maceta." },
+    { id: 3, nombre: "Lirios", precio: 55, img: "https://picsum.photos/id/133/800/600", descripcion: "Ramo sofisticado de lirios blancos." },
+    { id: 4, nombre: "Tulipanes", precio: 45, img: "https://picsum.photos/id/180/800/600", descripcion: "Tulipanes frescos multicolores." },
+    { id: 5, nombre: "Girasoles", precio: 50, img: "https://picsum.photos/id/251/800/600", descripcion: "Girasoles vibrantes." }
+];
+
+// 3. Buscar el producto por ID
+const producto = productos.find(p => p.id === productoId);
+const container = document.getElementById('detalle-container');
+
+if (producto) {
+    container.innerHTML = `
+        <div class="detalle-imagen">
+            <img src="${producto.img}" alt="${producto.nombre}">
+        </div>
+        <div class="detalle-info">
+            <h1>${producto.nombre}</h1>
+            <div class="precio-grande">S/ ${producto.precio}.00</div>
+            <p class="descripcion">${producto.descripcion}</p>
+            
+            <button class="btn-comprar" onclick="irAPagar(${producto.id})">
+                Comprar Ahora
+            </button>
+            
+            <a href="index.html" class="btn-volver">← Volver al Catálogo</a>
+        </div>
+    `;
+} else {
+    container.innerHTML = `<h2>Producto no encontrado</h2>`;
+}
+
+// 4. FUNCIÓN PARA VINCULAR A LA PÁGINA DE PAGO
+function irAPagar(id) {
+    const prodSeleccionado = productos.find(p => p.id === id);
+    
+    // Guardamos los datos temporalmente para que la página de pago los lea
+    localStorage.setItem('productoAComprar', JSON.stringify(prodSeleccionado));
+    
+    // Redirigimos a tu página de pago (asegúrate de que el archivo se llame pago.html)
+    window.location.href = 'pago.html';
+}
+
+// Leer los datos guardados
+const datos = JSON.parse(localStorage.getItem('productoAComprar'));
+
+if (datos) {
+    // Si tienes un div con id "resumen", mostrará el nombre y precio
+    console.log("Comprando: " + datos.nombre + " a S/ " + datos.precio);
+    // Ejemplo de cómo insertarlo si creas un elemento con id 'info-pago'
+    // document.getElementById('info-pago').innerHTML = `Estás comprando: ${datos.nombre}`;
+}
+    </script>
+
+</body>
+</html>

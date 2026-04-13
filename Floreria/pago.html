@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Finalizar Compra - Sakura</title>
+    <link rel="stylesheet" href="diseño.css">
+    <style>
+        /* Estilos rápidos para el formulario */
+        .form-compra {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .form-compra input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-compra">
+        <h2>Datos de Envío</h2>
+        <form id="checkout-form">
+            <input type="text" placeholder="Nombre completo" required>
+            <input type="text" placeholder="Dirección de entrega" required>
+            <input type="tel" placeholder="Teléfono de contacto" required>
+            <input type="email" placeholder="Correo electrónico" required>
+            
+            <h3 style="margin-top: 20px;">Método de Pago</h3>
+            <select style="width: 100%; padding: 10px; margin-bottom: 20px;">
+                <option>Yape / Plin</option>
+                <option>Transferencia Bancaria</option>
+                <option>Tarjeta de Crédito</option>
+            </select>
+
+            <button type="submit" class="btn-comprar" style="width: 100%;">Confirmar Compra</button>
+        </form>
+    </div>
+
+    <script>
+        // Script para confirmar la compra
+        document.getElementById('checkout-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu compra! Nos contactaremos contigo pronto.');
+            window.location.href = 'index.html'; // Regresa al inicio
+        });
+    </script>
+</body>
+</html>

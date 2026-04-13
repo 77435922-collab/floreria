@@ -1,0 +1,126 @@
+/* ====================== LOGIN ====================== */
+
+.login-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff8a9e, #ffc2a1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: white;
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(255, 138, 158, 0.3);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.login-logo h1 {
+    color: #ff4d6d;
+    font-size: 3rem;
+    margin-bottom: 5px;
+}
+
+.login-logo p {
+    color: #ff8a9e;
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
+
+.login-box h2 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #ffe0e9;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #ff4d6d;
+    box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.1);
+}
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+.forgot-link {
+    color: #ff4d6d;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.login-button {
+    width: 100%;
+    background: linear-gradient(90deg, #ff4d6d, #ff8a9e);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+}
+
+.register-link {
+    margin-top: 20px;
+    color: #666;
+}
+
+.register-link a {
+    color: #ff4d6d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-to-home {
+    margin-top: 30px;
+}
+
+.back-to-home a {
+    color: #ff8a9e;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.back-to-home a:hover {
+    color: #ff4d6d;
+}
